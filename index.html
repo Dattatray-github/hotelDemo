@@ -1,30 +1,32 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="mr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hotel Ganesh - Menu</title>
+<title>Hotel Nisarg - Menu</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
 <header>
-  <h1>Hotel Ganesh</h1>
-  <p id="tableLabel">Table 1</p>
+  <div><h1>हॉटेल निसर्ग</h1><p>Veg &amp; Non-Veg Family Restaurant</p></div>
+  <span class="table-badge" id="tableLabel">Table 1</span>
 </header>
-
-<div class="tabs" id="tabs"></div>
-<div class="menu" id="menu"></div>
-
-<div class="notes">
-  <textarea id="notes" rows="2" placeholder="Any special request? e.g. less spicy"></textarea>
+<div class="search"><input id="search" type="search" placeholder="Search dishes / शोधा"></div>
+<nav class="tabs" id="tabs"></nav>
+<main id="menu"></main>
+<p class="note">Once placed, an order cannot be cancelled. Food takes about 15 minutes.<br>एकदा दिलेली ऑर्डर रद्द होणार नाही. ऑर्डर दिल्यानंतर १५ मिनिटे लागतील.</p>
+<div class="cart-bar" id="cartBar" hidden>
+  <div><strong id="cartCount">0 items</strong><span id="cartTotal">₹0</span></div>
+  <button id="viewBtn">View order</button>
 </div>
-
-<div class="cart-bar">
-  <div class="total" id="total">Total: ₹0</div>
-  <button id="orderBtn" disabled>Send order on WhatsApp</button>
-</div>
-
+<div class="sheet-bg" id="sheetBg" hidden></div>
+<section class="sheet" id="sheet" hidden>
+  <div class="sheet-head"><h2>Your order · <span id="sheetTable"></span></h2><button id="closeBtn" aria-label="Close">✕</button></div>
+  <div id="cartList"></div>
+  <textarea id="notes" rows="2" placeholder="Special request? e.g. less spicy"></textarea>
+  <div class="sheet-total"><span>Total</span><strong id="sheetTotal">₹0</strong></div>
+  <button class="send" id="sendBtn">Send order on WhatsApp</button>
+</section>
 <script src="script.js"></script>
 </body>
 </html>
