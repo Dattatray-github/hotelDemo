@@ -1,0 +1,22 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Arial, sans-serif; background: #fff8ee; color: #3b2a1a; padding-bottom: 90px; }
+header { background: #c2410c; color: #fff; text-align: center; padding: 18px 12px; position: sticky; top: 0; z-index: 10; }
+header h1 { font-size: 1.5rem; }
+header p { font-size: 0.95rem; margin-top: 4px; }
+.tabs { display: flex; gap: 8px; overflow-x: auto; padding: 12px; background: #ffedd5; position: sticky; top: 74px; z-index: 9; }
+.tabs button { border: none; background: #fff; color: #c2410c; padding: 8px 16px; border-radius: 20px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.tabs button.active { background: #c2410c; color: #fff; }
+.menu { padding: 12px; max-width: 600px; margin: 0 auto; }
+.item { background: #fff; border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+.item h3 { font-size: 1.05rem; }
+.item .desc { font-size: 0.85rem; color: #7a6552; margin-top: 2px; }
+.item .price { font-weight: 700; color: #c2410c; margin-top: 4px; }
+.qty { display: flex; align-items: center; gap: 10px; }
+.qty button { width: 32px; height: 32px; border-radius: 50%; border: none; background: #c2410c; color: #fff; font-size: 1.2rem; cursor: pointer; }
+.qty span { min-width: 18px; text-align: center; font-weight: 700; }
+.notes { padding: 12px; max-width: 600px; margin: 0 auto; }
+.notes textarea { width: 100%; border: 1px solid #e5cdb0; border-radius: 10px; padding: 10px; font-family: inherit; resize: none; }
+.cart-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #e5cdb0; padding: 12px; display: flex; justify-content: space-between; align-items: center; }
+.cart-bar .total { font-weight: 700; font-size: 1.05rem; }
+.cart-bar button { background: #16a34a; color: #fff; border: none; padding: 12px 20px; border-radius: 10px; font-weight: 700; font-size: 1rem; cursor: pointer; }
+.cart-bar button:disabled { background: #b5b5b5; }
