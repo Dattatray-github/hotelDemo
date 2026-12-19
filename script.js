@@ -46,11 +46,13 @@ $("tableLabel").textContent = $("sheetTable").textContent = "Table " + tableNo;
 const INDEX = {};
 MENU.forEach(c => c.items.forEach(([mr, en, price]) => INDEX[en] = { mr, en, price }));
 const cart = {}; // English name -> {mr, en, price, qty}
-let active = 0, query = "";
+
+let active = 0, query = "", vegOnly = false;
 
 function renderTabs() {
   $("tabs").innerHTML = "";
   MENU.forEach((c, i) => {
+    if (vegOnly && !c.veg) return;
     const b = document.createElement("button");
     b.textContent = c.cat + " · " + c.en;
     if (i === active && !query) b.className = "active";
@@ -69,7 +71,8 @@ function qtyHtml(en) {
 function renderMenu() {
   let html = "";
   MENU.forEach((c, i) => {
-    if (!query && i !== active) return;
+    
+    if ((!query && i !== active) || (vegOnly && !c.veg)) return;
     c.items.forEach(([mr, en, price]) => {
       if (query && !(mr + " " + en).toLowerCase().includes(query)) return;
       html += `<div class="item"><div class="name"><span class="dot ${c.veg ? "veg" : "nonveg"}"></span><div><h3>${mr}</h3><small>${en}</small><div class="price">₹${price}</div></div></div>${qtyHtml(en)}</div>`;
@@ -109,6 +112,12 @@ document.addEventListener("click", e => {
   if (b) change(b.dataset.en, +b.dataset.d);
 });
 $("search").oninput = e => { query = e.target.value.trim().toLowerCase(); renderTabs(); renderMenu(); };
+$("vegOnly").onchange = e => {
+  vegOnly = e.target.checked;
+  if (vegOnly && !MENU[active].veg) active = MENU.findIndex(c => c.veg);
+  renderTabs();
+  renderMenu();
+};
 $("viewBtn").onclick = openSheet;
 $("closeBtn").onclick = closeSheet;
 $("sheetBg").onclick = closeSheet;
