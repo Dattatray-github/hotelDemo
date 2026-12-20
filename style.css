@@ -46,3 +46,4 @@ small{color:var(--mut)}
 .veg-toggle input:checked + .switch::after{left:21px}
 footer{text-align:center;padding:16px;font-size:.85rem;color:var(--mut)}
 footer a{color:var(--c);font-weight:700;text-decoration:none}
+
